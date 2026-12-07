@@ -529,7 +529,7 @@
 
 
     <!-- =========================
-         ズボン
+         下
          ========================= -->
 
     <div class="item">
@@ -544,7 +544,7 @@
         <button
           type="button"
           class="count-button selected"
-          data-item="pants"
+          data-item="bottoms"
           data-value="なし"
           onclick="selectCount(this)">
           なし
@@ -553,7 +553,7 @@
         <button
           type="button"
           class="count-button"
-          data-item="pants"
+          data-item="bottoms"
           data-value="1"
           onclick="selectCount(this)">
           1枚
@@ -562,7 +562,7 @@
         <button
           type="button"
           class="count-button"
-          data-item="pants"
+          data-item="bottoms"
           data-value="2"
           onclick="selectCount(this)">
           2枚
@@ -571,7 +571,7 @@
         <button
           type="button"
           class="count-button"
-          data-item="pants"
+          data-item="bottoms"
           data-value="3"
           onclick="selectCount(this)">
           3枚
@@ -626,6 +626,114 @@
           type="button"
           class="count-button"
           data-item="underwear"
+          data-value="3"
+          onclick="selectCount(this)">
+          3枚
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         パンツ
+         ========================= -->
+
+    <div class="item">
+
+      <span class="item-label">
+        パンツ
+      </span>
+
+
+      <div class="count-buttons">
+
+        <button
+          type="button"
+          class="count-button selected"
+          data-item="pants"
+          data-value="なし"
+          onclick="selectCount(this)">
+          なし
+        </button>
+
+        <button
+          type="button"
+          class="count-button"
+          data-item="pants"
+          data-value="1"
+          onclick="selectCount(this)">
+          1枚
+        </button>
+
+        <button
+          type="button"
+          class="count-button"
+          data-item="pants"
+          data-value="2"
+          onclick="selectCount(this)">
+          2枚
+        </button>
+
+        <button
+          type="button"
+          class="count-button"
+          data-item="pants"
+          data-value="3"
+          onclick="selectCount(this)">
+          3枚
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         シート
+         ========================= -->
+
+    <div class="item">
+
+      <span class="item-label">
+        シート
+      </span>
+
+
+      <div class="count-buttons">
+
+        <button
+          type="button"
+          class="count-button selected"
+          data-item="sheets"
+          data-value="なし"
+          onclick="selectCount(this)">
+          なし
+        </button>
+
+        <button
+          type="button"
+          class="count-button"
+          data-item="sheets"
+          data-value="1"
+          onclick="selectCount(this)">
+          1枚
+        </button>
+
+        <button
+          type="button"
+          class="count-button"
+          data-item="sheets"
+          data-value="2"
+          onclick="selectCount(this)">
+          2枚
+        </button>
+
+        <button
+          type="button"
+          class="count-button"
+          data-item="sheets"
           data-value="3"
           onclick="selectCount(this)">
           3枚
@@ -788,9 +896,13 @@
 
       shirts: "なし",
 
+      bottoms: "なし",
+
       pants: "なし",
 
-      underwear: "なし"
+      underwear: "なし",
+
+      sheets: "なし"
 
     };
 
@@ -1020,11 +1132,17 @@
         const shirts =
           counts.shirts;
 
+        const bottoms =
+          counts.bottoms;
+
         const pants =
           counts.pants;
 
         const underwear =
           counts.underwear;
+
+        const sheets =
+          counts.sheets;
 
 
         // =========================
@@ -1108,8 +1226,10 @@
 ${dateText}
 
 上    　${shirts === "なし" ? "なし" : shirts + "枚"}
-下    　${pants === "なし" ? "なし" : pants + "枚"}
+下    　${bottoms === "なし" ? "なし" : bottoms + "枚"}
+パンツ　${pants === "なし" ? "なし" : pants + "枚"}
 肌着　　${underwear === "なし" ? "なし" : underwear + "枚"}
+シート　${sheets === "なし" ? "なし" : sheets + "枚"}
 おむつ　${diaperNeed ? "残" + diapers + "枚" : "不要"}
 うんち　${poopStatus}
 
@@ -1222,10 +1342,16 @@ ${other || "なし"}`;
       counts.shirts =
         "なし";
 
+      counts.bottoms =
+        "なし";
+
       counts.pants =
         "なし";
 
       counts.underwear =
+        "なし";
+
+      counts.sheets =
         "なし";
 
 

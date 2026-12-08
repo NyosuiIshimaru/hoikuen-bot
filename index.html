@@ -182,7 +182,8 @@
     }
 
 
-    #diaperNumberArea {
+    #diaperNumberArea,
+    .quantity-number-area {
 
       display: none;
 
@@ -194,7 +195,8 @@
     }
 
 
-    #diaperNumber {
+    #diaperNumber,
+    .quantity-number {
 
       width: 100%;
 
@@ -505,7 +507,8 @@
       .count-button,
       .diaper-choice,
       .poop-button,
-      #diaperNumber {
+      #diaperNumber,
+      .quantity-number {
         height: 36px;
         font-size: 14px;
       }
@@ -574,7 +577,8 @@
       .count-button,
       .diaper-choice,
       .poop-button,
-      #diaperNumber {
+      #diaperNumber,
+      .quantity-number {
         height: 32px;
         font-size: 13px;
       }
@@ -780,43 +784,30 @@
       </span>
 
 
-      <div class="count-buttons">
+      <div class="diaper-area">
 
         <button
           type="button"
-          class="count-button selected"
-          data-item="pants"
-          data-value="なし"
-          onclick="selectCount(this)">
-          なし
+          id="pantsNone"
+          class="diaper-choice selected"
+          onclick="selectSupply('pants', 'none')">
+          不要
         </button>
 
         <button
           type="button"
-          class="count-button"
-          data-item="pants"
-          data-value="1"
-          onclick="selectCount(this)">
-          1枚
+          id="pantsNeed"
+          class="diaper-choice"
+          onclick="selectSupply('pants', 'need')">
+          必要
         </button>
 
-        <button
-          type="button"
-          class="count-button"
-          data-item="pants"
-          data-value="2"
-          onclick="selectCount(this)">
-          2枚
-        </button>
-
-        <button
-          type="button"
-          class="count-button"
-          data-item="pants"
-          data-value="3"
-          onclick="selectCount(this)">
-          3枚
-        </button>
+        <div id="pantsNumberArea" class="quantity-number-area">
+          <select id="pantsNumber" class="quantity-number">
+            <option value="1" selected>1枚</option>
+            <option value="2">2枚</option>
+          </select>
+        </div>
 
       </div>
 
@@ -834,43 +825,31 @@
       </span>
 
 
-      <div class="count-buttons">
+      <div class="diaper-area">
 
         <button
           type="button"
-          class="count-button selected"
-          data-item="sheets"
-          data-value="なし"
-          onclick="selectCount(this)">
-          なし
+          id="sheetsNone"
+          class="diaper-choice selected"
+          onclick="selectSupply('sheets', 'none')">
+          不要
         </button>
 
         <button
           type="button"
-          class="count-button"
-          data-item="sheets"
-          data-value="1"
-          onclick="selectCount(this)">
-          1枚
+          id="sheetsNeed"
+          class="diaper-choice"
+          onclick="selectSupply('sheets', 'need')">
+          必要
         </button>
 
-        <button
-          type="button"
-          class="count-button"
-          data-item="sheets"
-          data-value="2"
-          onclick="selectCount(this)">
-          2枚
-        </button>
-
-        <button
-          type="button"
-          class="count-button"
-          data-item="sheets"
-          data-value="3"
-          onclick="selectCount(this)">
-          3枚
-        </button>
+        <div id="sheetsNumberArea" class="quantity-number-area">
+          <select id="sheetsNumber" class="quantity-number">
+            <option value="1" selected>1枚</option>
+            <option value="2">2枚</option>
+            <option value="3">3枚</option>
+          </select>
+        </div>
 
       </div>
 
@@ -1031,11 +1010,7 @@
 
       bottoms: "なし",
 
-      pants: "なし",
-
       underwear: "なし",
-
-      sheets: "なし"
 
     };
 
@@ -1142,6 +1117,67 @@
         // 「必要」を選択したら5枚をデフォルトにする
         diaperNumber.value =
           "5";
+
+      }
+
+    }
+
+
+    // =========================
+    // パンツ・シート選択
+    // =========================
+
+    function selectSupply(item, type) {
+
+      const noneButton =
+        document.getElementById(
+          `${item}None`
+        );
+
+      const needButton =
+        document.getElementById(
+          `${item}Need`
+        );
+
+      const numberArea =
+        document.getElementById(
+          `${item}NumberArea`
+        );
+
+      const numberSelect =
+        document.getElementById(
+          `${item}Number`
+        );
+
+
+      if (type === "none") {
+
+        noneButton.classList.add(
+          "selected"
+        );
+
+        needButton.classList.remove(
+          "selected"
+        );
+
+        numberArea.style.display =
+          "none";
+
+      } else {
+
+        noneButton.classList.remove(
+          "selected"
+        );
+
+        needButton.classList.add(
+          "selected"
+        );
+
+        numberArea.style.display =
+          "flex";
+
+        numberSelect.value =
+          numberSelect.options[0].value;
 
       }
 
@@ -1268,14 +1304,28 @@
         const bottoms =
           counts.bottoms;
 
-        const pants =
-          counts.pants;
+        const pantsNeed =
+          document
+            .getElementById("pantsNeed")
+            .classList
+            .contains("selected");
+
+        const pants = pantsNeed
+          ? document.getElementById("pantsNumber").value
+          : "不要";
 
         const underwear =
           counts.underwear;
 
-        const sheets =
-          counts.sheets;
+        const sheetsNeed =
+          document
+            .getElementById("sheetsNeed")
+            .classList
+            .contains("selected");
+
+        const sheets = sheetsNeed
+          ? document.getElementById("sheetsNumber").value
+          : "不要";
 
 
         // =========================
@@ -1360,9 +1410,9 @@ ${dateText}
 
 上    　${shirts === "なし" ? "なし" : shirts + "枚"}
 下    　${bottoms === "なし" ? "なし" : bottoms + "枚"}
-パンツ　${pants === "なし" ? "なし" : pants + "枚"}
+パンツ　${pants === "不要" ? "不要" : pants + "枚"}
 肌着　　${underwear === "なし" ? "なし" : underwear + "枚"}
-シート　${sheets === "なし" ? "なし" : sheets + "枚"}
+シート　${sheets === "不要" ? "不要" : sheets + "枚"}
 おむつ　${diaperNeed ? "残" + diapers + "枚" : "不要"}
 うんち　${poopStatus}
 
@@ -1478,13 +1528,7 @@ ${other || "なし"}`;
       counts.bottoms =
         "なし";
 
-      counts.pants =
-        "なし";
-
       counts.underwear =
-        "なし";
-
-      counts.sheets =
         "なし";
 
 
@@ -1503,10 +1547,7 @@ ${other || "なし"}`;
           );
 
 
-          if (
-            button.dataset.value ===
-            "なし"
-          ) {
+          if (button.dataset.value === "なし") {
 
             button.classList.add(
               "selected"
@@ -1524,6 +1565,9 @@ ${other || "なし"}`;
       selectDiaper(
         "none"
       );
+
+      selectSupply("pants", "none");
+      selectSupply("sheets", "none");
 
 
       document.getElementById(

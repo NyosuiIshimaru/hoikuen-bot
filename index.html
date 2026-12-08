@@ -55,6 +55,16 @@
     }
 
 
+    .notice {
+      margin: 0 0 4px;
+      color: #b54708;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+
     /* =========================
        項目
        ========================= */
@@ -488,20 +498,29 @@
         height: 100%;
       }
 
+      .notice {
+        margin: 0;
+        font-size: 13px;
+      }
+
       .item {
         min-width: 0;
         margin: 0;
         padding: 6px;
+        padding: 4px 6px;
       }
 
       .item-label {
         margin-bottom: 4px;
         font-size: 15px;
+        margin-bottom: 2px;
+        font-size: 14px;
       }
 
       .count-buttons,
       .poop-buttons {
         gap: 4px;
+        gap: 3px;
       }
 
       .count-button,
@@ -511,6 +530,8 @@
       .quantity-number {
         height: 36px;
         font-size: 14px;
+        height: 34px;
+        font-size: 13px;
       }
 
       .diaper-area {
@@ -525,8 +546,10 @@
 
       .other {
         min-height: 42px;
+        min-height: 38px;
         margin: 0;
         padding: 4px 7px;
+        padding: 3px 7px;
       }
 
       .other label {
@@ -535,10 +558,12 @@
 
       input[type="text"] {
         height: 34px;
+        height: 30px;
       }
 
       #sendButton {
         height: 44px;
+        height: 40px;
         margin: 0;
       }
 
@@ -609,6 +634,11 @@
 <body>
 
   <div class="container">
+
+
+    <div class="notice">
+      残枚数を入力してください
+    </div>
 
 
     <!-- =========================

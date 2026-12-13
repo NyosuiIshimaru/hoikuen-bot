@@ -979,23 +979,14 @@
 `【保育園の持ち物】
 
 ${dateText}
-
-上（残り）　　　${getSupplyValue("shirts")}
-
-下（残り）　　　${getSupplyValue("bottoms")}
-
-パンツ（残り）　${getSupplyValue("pants")}
-
-肌着（残り）　　${getSupplyValue("underwear")}
-
-シート（残り）　${getSupplyValue("sheets")}
-
-おむつ（残り）　${getSupplyValue("diapers")}
-
-うんち　　　　　${poopStatus}
-
+上　　　残${getSupplyValue("shirts")}
+下　　　残${getSupplyValue("bottoms")}
+肌着　　残${getSupplyValue("underwear")}
+パンツ　残${getSupplyValue("pants")}
+シート　残${getSupplyValue("sheets")}
+おむつ　残${getSupplyValue("diapers")}
+うんち　　　　　残${poopStatus}
 その他
-
 ${other || "なし"}`;
 
         // =========================
